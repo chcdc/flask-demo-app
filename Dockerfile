@@ -10,6 +10,8 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY main.py entrypoint.sh ./
 
+ARG APP_VERSION=dev
+ENV APP_VERSION=${APP_VERSION}
 ENV PORT=5000
 EXPOSE ${PORT}
 
