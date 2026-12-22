@@ -21,3 +21,11 @@ It's working!
 You are 172.17.0.1
 I'm localhost:2000
 ```
+
+### Behind a proxy
+
+By default the app ignores `X-Forwarded-For` and `X-Forwarded-Host`, because any client can forge them. Set `TRUSTED_PROXIES` to the number of proxies in front of the app to use these headers:
+
+```sh
+docker run -d -e "TRUSTED_PROXIES=1" -p 5000:5000 chcdc/flask-demo-app
+```
